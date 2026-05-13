@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Analytics Mastery Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=Newsreader:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --border: #1e1e2e;
+    --accent: #5b8dee;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --accent4: #f59e0b;
+    --accent5: #f87171;
+    --text: #e8e8f0;
+    --text2: #9898b0;
+    --text3: #555570;
+    --glow: rgba(91,141,238,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(91,141,238,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91,141,238,0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .hero-orb-1 { width: 600px; height: 400px; background: rgba(91,141,238,0.12); top: -100px; left: -100px; }
+  .hero-orb-2 { width: 500px; height: 500px; background: rgba(167,139,250,0.08); bottom: -100px; right: -50px; }
+  .hero-orb-3 { width: 300px; height: 300px; background: rgba(52,211,153,0.06); top: 40%; left: 40%; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(91,141,238,0.1);
+    border: 1px solid rgba(91,141,238,0.3);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent3);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent3);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    animation: fadeInUp 0.9s ease 0.1s both;
+  }
+
+  .hero h1 .line1 { color: var(--text); display: block; }
+  .hero h1 .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-family: 'Newsreader', serif;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-style: italic;
+    color: var(--text2);
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+    animation: fadeInUp 0.9s ease 0.25s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 0.9s ease 0.4s both;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 1rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label { font-size: 10px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text3);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: fadeIn 1s ease 1s both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(var(--accent), transparent);
+    animation: scrollAnim 1.5s ease infinite;
+  }
+
+  @keyframes scrollAnim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* NAVIGATION */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 2rem;
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-item {
+    white-space: nowrap;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    text-decoration: none;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-item:hover, .nav-item.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+  /* SECTION */
+  section { padding: 5rem 0; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    min-width: 60px;
+  }
+
+  .section-title-wrap {}
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    color: var(--text2);
+    font-family: 'Newsreader', serif;
+    font-size: 1rem;
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+
+  /* PHASE CARDS */
+  .phase-grid { display: grid; gap: 1.5rem; }
+
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .phase-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .phase-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .phase-meta { flex: 1; }
+
+  .phase-tag {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  .phase-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  .phase-time {
+    font-size: 11px;
+    color: var(--text3);
+    white-space: nowrap;
+  }
+
+  .phase-toggle {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: var(--text3);
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+
+  .phase-card.open .phase-toggle { transform: rotate(180deg); color: var(--accent); border-color: var(--accent); }
+
+  .phase-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .phase-card.open .phase-body { display: block; }
+
+  /* TOPIC LIST */
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+
+  .topic-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 0.75rem;
+    background: var(--surface2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .topic-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .topic-text { font-size: 12px; color: var(--text2); }
+  .topic-title { color: var(--text); font-weight: 500; margin-bottom: 2px; }
+
+  /* RESOURCES */
+  .resource-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .resource-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    border: 1px solid;
+  }
+
+  .rt-free { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.3); color: var(--accent3); }
+  .rt-paid { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.3); color: var(--accent4); }
+  .rt-practice { background: rgba(91,141,238,0.08); border-color: rgba(91,141,238,0.3); color: var(--accent); }
+  .rt-book { background: rgba(167,139,250,0.08); border-color: rgba(167,139,250,0.3); color: var(--accent2); }
+
+  /* MILESTONES */
+  .milestone-box {
+    background: rgba(52,211,153,0.05);
+    border: 1px solid rgba(52,211,153,0.2);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .milestone-title {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 0.5rem;
+  }
+
+  .milestone-items { display: flex; flex-direction: column; gap: 4px; }
+
+  .milestone-item {
+    font-size: 12px;
+    color: var(--text2);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .milestone-item::before { content: '✓'; color: var(--accent3); flex-shrink: 0; }
+
+  /* TOOLS GRID */
+  .tools-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .tool-card:hover { border-color: var(--accent2); transform: scale(1.03); }
+  .tool-icon { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+  .tool-name { font-size: 11px; color: var(--text2); }
+  .tool-level { font-size: 9px; color: var(--text3); margin-top: 2px; }
+
+  /* TRACK COMPARISON */
+  .tracks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+
+  .track-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .track-card:hover { transform: translateY(-3px); }
+
+  .track-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  .track-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .track-items { list-style: none; }
+
+  .track-items li {
+    font-size: 11px;
+    color: var(--text2);
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .track-items li::before { content: '→'; color: var(--accent); font-size: 10px; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--accent), var(--accent2), var(--accent3));
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -1.65rem;
+    top: 5px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+
+  .tl-month {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .tl-desc { font-size: 12px; color: var(--text2); }
+
+  /* SALARY TABLE */
+  .salary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+  }
+
+  .salary-table th {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .salary-table td {
+    padding: 0.75rem 1rem;
+    font-size: 12px;
+    color: var(--text2);
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    vertical-align: top;
+  }
+
+  .salary-table tr:hover td { background: var(--surface); }
+
+  .level-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .l-junior { background: rgba(52,211,153,0.1); color: var(--accent3); border: 1px solid rgba(52,211,153,0.3); }
+  .l-mid { background: rgba(91,141,238,0.1); color: var(--accent); border: 1px solid rgba(91,141,238,0.3); }
+  .l-senior { background: rgba(167,139,250,0.1); color: var(--accent2); border: 1px solid rgba(167,139,250,0.3); }
+  .l-lead { background: rgba(245,158,11,0.1); color: var(--accent4); border: 1px solid rgba(245,158,11,0.3); }
+
+  /* PROGRESS BAR */
+  .skill-bar-wrap { margin: 0.5rem 0; }
+  .skill-bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text2); margin-bottom: 4px; }
+  .skill-bar-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+
+  /* CALLOUT BOX */
+  .callout {
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .callout-info { background: rgba(91,141,238,0.07); border: 1px solid rgba(91,141,238,0.25); }
+  .callout-warn { background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.25); }
+  .callout-tip { background: rgba(52,211,153,0.07); border: 1px solid rgba(52,211,153,0.25); }
+
+  .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .callout-text { font-size: 12px; color: var(--text2); }
+  .callout-text strong { color: var(--text); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--text3);
+    font-size: 11px;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* COLOR VARIANTS */
+  .c-blue { color: var(--accent); }
+  .c-purple { color: var(--accent2); }
+  .c-green { color: var(--accent3); }
+  .c-yellow { color: var(--accent4); }
+  .c-red { color: var(--accent5); }
+
+  .bg-blue { background: rgba(91,141,238,0.12); }
+  .bg-purple { background: rgba(167,139,250,0.12); }
+  .bg-green { background: rgba(52,211,153,0.12); }
+  .bg-yellow { background: rgba(245,158,11,0.12); }
+  .bg-red { background: rgba(248,113,113,0.12); }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .hero-stats { gap: 1rem; }
+    .stat { padding: 0.75rem 1rem; }
+    .stat-num { font-size: 1.4rem; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .tracks-grid { grid-template-columns: 1fr; }
+    .section-header { gap: 0.75rem; }
+    .section-num { font-size: 2rem; min-width: 40px; }
+    .nav { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-badge">Complete Industry Roadmap • 2025–2026</div>
+
+  <h1>
+    <span class="line1">Data Analytics</span>
+    <span class="line2">Mastery Roadmap</span>
+  </h1>
+
+  <p class="hero-sub">From physics student to professional data analyst — a complete university + bootcamp hybrid curriculum designed for scientific minds.</p>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Phases</span></div>
+    <div class="stat"><span class="stat-num">~12</span><span class="stat-label">Months</span></div>
+    <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Tools</span></div>
+    <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Projects</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Career Tracks</span></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-item active" href="#foundations">Foundations</a>
+  <a class="nav-item" href="#core">Core Skills</a>
+  <a class="nav-item" href="#advanced">Advanced</a>
+  <a class="nav-item" href="#science">Sci+Data</a>
+  <a class="nav-item" href="#tools">Tools</a>
+  <a class="nav-item" href="#projects">Projects</a>
+  <a class="nav-item" href="#career">Career</a>
+  <a class="nav-item" href="#tracks">Tracks</a>
+  <a class="nav-item" href="#timeline">Timeline</a>
+  <a class="nav-item" href="#resources">Resources</a>
+</nav>
+
+<!-- SECTION 1: FOUNDATIONS -->
+<section id="foundations">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">01</div>
+      <div class="section-title-wrap">
+        <div class="section-label">Phase 1 · Months 1–2</div>
+        <div class="section-title">Mathematical & Programming Foundations</div>
+        <div class="section-desc">Build the bedrock before touching data tools. Your physics/chemistry background is a massive advantage here.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-tip reveal">
+      <span class="callout-icon">⚡</span>
+      <div class="callout-text"><strong>Your Superpower:</strong> As a physics/chemistry student, you already have calculus, linear algebra intuition, scientific notation, experimental thinking, and comfort with uncertainty. You're starting 3 months ahead of a pure business student.</div>
+    </div>
+
+    <div class="phase-grid reveal">
+
+      <!-- Phase 1A -->
+      <div class="phase-card open">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-blue" style="color:var(--accent)">∑</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 1A · Essential</div>
+            <div class="phase-name">Mathematics for Data Analytics</div>
+          </div>
+          <div class="phase-time">3–4 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent)"></div>
+              <div class="topic-text">
+                <div class="topic-title">Statistics & Probability</div>
+                Descriptive stats, distributions, hypothesis testing, p-values, confidence intervals, Bayes theorem
+              </div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent)"></div>
+              <div class="topic-text">
+                <div class="topic-title">Linear Algebra</div>
+                Vectors, matrices, dot products, eigenvalues — foundation for ML and PCA
+              </div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent)"></div>
+              <div class="topic-text">
+                <div class="topic-title">Calculus (applied)</div>
+                Derivatives, gradients, optimization — understanding gradient descent intuitively
+              </div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent)"></div>
+              <div class="topic-text">
+                <div class="topic-title">Combinatorics & Set Theory</div>
+                For SQL, data modeling, probability spaces
+              </div>
+            </div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 Khan Academy Stats</span>
+            <span class="resource-tag rt-free">🆓 StatQuest (YouTube)</span>
+            <span class="resource-tag rt-free">🆓 3Blue1Brown LA Series</span>
+            <span class="resource-tag rt-book">📘 Think Stats (free PDF)</span>
+          </div>
+          <div class="milestone-box">
+            <div class="milestone-title">Milestone — Pass this phase when you can:</div>
+            <div class="milestone-items">
+              <div class="milestone-item">Explain p-value and confidence interval in plain English</div>
+              <div class="milestone-item">Calculate mean, variance, and correlation by hand and in Python</div>
+              <div class="milestone-item">Understand why gradient descent works geometrically</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 1B -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-purple" style="color:var(--accent2)">🐍</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 1B · Essential</div>
+            <div class="phase-name">Python for Data Science</div>
+          </div>
+          <div class="phase-time">4–5 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent2)"></div>
+              <div class="topic-text"><div class="topic-title">Python Core</div>Data types, loops, functions, classes, list comprehensions, error handling</div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent2)"></div>
+              <div class="topic-text"><div class="topic-title">NumPy</div>Arrays, vectorized operations, broadcasting — replaces loops for numerical work</div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent2)"></div>
+              <div class="topic-text"><div class="topic-title">Pandas</div>DataFrames, groupby, merge, reshape, time series — your daily driver</div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent2)"></div>
+              <div class="topic-text"><div class="topic-title">Matplotlib & Seaborn</div>Plotting distributions, correlations, time series, heatmaps</div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent2)"></div>
+              <div class="topic-text"><div class="topic-title">Jupyter Notebooks</div>Reproducible analysis, markdown documentation, nbconvert</div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent2)"></div>
+              <div class="topic-text"><div class="topic-title">Virtual Environments</div>conda, pip, requirements.txt, project structure best practices</div>
+            </div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 Python.org docs</span>
+            <span class="resource-tag rt-free">🆓 CS50P (Harvard, free)</span>
+            <span class="resource-tag rt-free">🆓 Kaggle Python Course</span>
+            <span class="resource-tag rt-practice">💻 Leetcode Easy Python</span>
+            <span class="resource-tag rt-book">📘 Python for Data Analysis (Wes McKinney)</span>
+          </div>
+          <div class="milestone-box">
+            <div class="milestone-title">Milestone:</div>
+            <div class="milestone-items">
+              <div class="milestone-item">Clean a messy CSV dataset of 10k rows using Pandas</div>
+              <div class="milestone-item">Write a Python script that loads, analyzes, and plots data end-to-end</div>
+              <div class="milestone-item">Publish a Jupyter notebook on GitHub</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 1C -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-green" style="color:var(--accent3)">🗄</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 1C · Essential</div>
+            <div class="phase-name">SQL & Database Fundamentals</div>
+          </div>
+          <div class="phase-time">3 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent3)"></div>
+              <div class="topic-text"><div class="topic-title">SQL Basics to Advanced</div>SELECT, WHERE, GROUP BY, HAVING, JOINs (inner/left/right/full), subqueries, CTEs, window functions</div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent3)"></div>
+              <div class="topic-text"><div class="topic-title">Database Design</div>ERD diagrams, normalization (1NF–3NF), primary/foreign keys, indexes</div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent3)"></div>
+              <div class="topic-text"><div class="topic-title">PostgreSQL & SQLite</div>Setting up databases, CRUD operations, performance basics</div>
+            </div>
+            <div class="topic-item">
+              <div class="topic-dot" style="background:var(--accent3)"></div>
+              <div class="topic-text"><div class="topic-title">SQL + Python</div>SQLAlchemy, pandas.read_sql(), connecting to databases from notebooks</div>
+            </div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 SQLZoo</span>
+            <span class="resource-tag rt-free">🆓 Mode Analytics SQL Tutorial</span>
+            <span class="resource-tag rt-practice">💻 StrataScratch (SQL practice)</span>
+            <span class="resource-tag rt-free">🆓 PostgreSQL official docs</span>
+          </div>
+          <div class="milestone-box">
+            <div class="milestone-title">Milestone:</div>
+            <div class="milestone-items">
+              <div class="milestone-item">Write a query using 3+ JOINs and window functions (ROW_NUMBER, LAG)</div>
+              <div class="milestone-item">Design a normalized database schema for a real use case</div>
+              <div class="milestone-item">Complete 30 SQL exercises on StrataScratch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: CORE ANALYTICS -->
+<section id="core" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">02</div>
+      <div class="section-title-wrap">
+        <div class="section-label">Phase 2 · Months 3–5</div>
+        <div class="section-title">Core Data Analytics Skills</div>
+        <div class="section-desc">The bread-and-butter skills every analyst uses daily. Master these before anything else.</div>
+      </div>
+    </div>
+
+    <div class="phase-grid reveal">
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-yellow" style="color:var(--accent4)">📊</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 2A · Core</div>
+            <div class="phase-name">Exploratory Data Analysis (EDA)</div>
+          </div>
+          <div class="phase-time">2–3 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">Data Profiling</div>Shape, dtypes, missing values, duplicates, cardinality, outlier detection</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">Univariate Analysis</div>Histograms, box plots, KDE plots, QQ plots, value counts</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">Bivariate & Multivariate</div>Scatter plots, correlation matrices, pair plots, crosstabs</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">Feature Engineering</div>Creating new features, binning, encoding categoricals, log transforms</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">Time Series EDA</div>Trend, seasonality, autocorrelation, rolling statistics</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">Pandas Profiling</div>ydata-profiling, sweetviz for automated EDA reports</div></div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 Kaggle EDA Course</span>
+            <span class="resource-tag rt-practice">💻 Kaggle datasets (practice)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-blue" style="color:var(--accent)">📈</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 2B · Core</div>
+            <div class="phase-name">Data Visualization & Storytelling</div>
+          </div>
+          <div class="phase-time">3 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Visualization Principles</div>Tufte's data-ink ratio, chart choice matrix, color theory for data, accessibility</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Plotly & Plotly Express</div>Interactive charts, hover info, subplots, animations</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Tableau Public</div>Dashboards, calculated fields, filters, LOD expressions — industry standard</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Power BI</div>DAX basics, Power Query, report building — dominant in corporate environments</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Narrative Analytics</div>Structuring insights as a story, pyramid principle, executive summaries</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Streamlit</div>Building interactive data apps with Python — great for scientific dashboards</div></div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 Tableau Public (free)</span>
+            <span class="resource-tag rt-free">🆓 Power BI Desktop (free)</span>
+            <span class="resource-tag rt-free">🆓 Streamlit docs</span>
+            <span class="resource-tag rt-book">📘 Storytelling with Data (Knaflic)</span>
+          </div>
+          <div class="milestone-box">
+            <div class="milestone-title">Milestone:</div>
+            <div class="milestone-items">
+              <div class="milestone-item">Build a 3-page Tableau dashboard on a public dataset</div>
+              <div class="milestone-item">Deploy a Streamlit app online (Streamlit Cloud — free)</div>
+              <div class="milestone-item">Write a 1-page executive insight summary from raw data</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-purple" style="color:var(--accent2)">🔬</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 2C · Core</div>
+            <div class="phase-name">Statistical Analysis & Inference</div>
+          </div>
+          <div class="phase-time">3 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">Hypothesis Testing</div>t-tests, chi-square, ANOVA, Mann-Whitney U, when to use each</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">Regression Analysis</div>OLS, multiple regression, assumptions, residuals, R², adjusted R²</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">A/B Testing</div>Statistical power, sample size calculation, Type I/II errors, multiple testing</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">Bayesian Thinking</div>Prior/posterior, Bayes factors, credible intervals vs confidence intervals</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">scipy.stats & statsmodels</div>Python statistical testing libraries for real analysis</div></div>
+          </div>
+          <div class="callout callout-info" style="margin-top:1rem">
+            <span class="callout-icon">🎓</span>
+            <div class="callout-text"><strong>Physicist advantage:</strong> Uncertainty analysis, error propagation, and experimental design from physics maps directly to statistical inference. You already think in distributions.</div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 StatQuest (YouTube) — gold standard</span>
+            <span class="resource-tag rt-book">📘 Statistics (Freedman, Pisani, Purves)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-green" style="color:var(--accent3)">🧹</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 2D · Core</div>
+            <div class="phase-name">Data Cleaning & Engineering</div>
+          </div>
+          <div class="phase-time">2 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent3)"></div><div class="topic-text"><div class="topic-title">Missing Data Strategies</div>MCAR/MAR/MNAR, imputation methods (mean, median, KNN, iterative)</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent3)"></div><div class="topic-text"><div class="topic-title">Outlier Handling</div>IQR, z-score, isolation forest, domain-driven decisions</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent3)"></div><div class="topic-text"><div class="topic-title">Data Types & Encoding</div>One-hot, label, target, ordinal encoding; datetime parsing</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent3)"></div><div class="topic-text"><div class="topic-title">Data Pipelines Intro</div>ETL concepts, repeatable cleaning scripts, data validation with Great Expectations</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: ADVANCED -->
+<section id="advanced">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">03</div>
+      <div class="section-title-wrap">
+        <div class="section-label">Phase 3 · Months 5–8</div>
+        <div class="section-title">Advanced Analytics & Machine Learning</div>
+        <div class="section-desc">This is where you go from analyst to data scientist. Master predictive analytics, ML fundamentals, and advanced techniques.</div>
+      </div>
+    </div>
+
+    <div class="phase-grid reveal">
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-blue" style="color:var(--accent)">🤖</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 3A · Advanced</div>
+            <div class="phase-name">Machine Learning Fundamentals</div>
+          </div>
+          <div class="phase-time">5–6 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Supervised Learning</div>Linear & logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM)</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Unsupervised Learning</div>K-means, DBSCAN, hierarchical clustering, PCA, t-SNE, UMAP</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Model Evaluation</div>Confusion matrix, ROC-AUC, precision-recall, cross-validation, overfitting vs underfitting</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Scikit-Learn</div>Pipeline, ColumnTransformer, GridSearchCV, model persistence</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Feature Selection</div>Permutation importance, SHAP values, recursive feature elimination</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent)"></div><div class="topic-text"><div class="topic-title">Time Series Forecasting</div>ARIMA, Prophet, exponential smoothing, feature-based forecasting</div></div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 fast.ai (practical first, free)</span>
+            <span class="resource-tag rt-free">🆓 Kaggle ML Course</span>
+            <span class="resource-tag rt-paid">💳 Coursera ML Specialization (Andrew Ng)</span>
+            <span class="resource-tag rt-book">📘 Hands-On ML (Aurélien Géron)</span>
+          </div>
+          <div class="milestone-box">
+            <div class="milestone-title">Milestone:</div>
+            <div class="milestone-items">
+              <div class="milestone-item">Enter a Kaggle competition (top 40% acceptable for beginners)</div>
+              <div class="milestone-item">Build an end-to-end ML pipeline from raw data to prediction</div>
+              <div class="milestone-item">Explain SHAP values to a non-technical audience</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-purple" style="color:var(--accent2)">🧠</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 3B · Advanced</div>
+            <div class="phase-name">Deep Learning & Neural Networks</div>
+          </div>
+          <div class="phase-time">4–5 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">Neural Network Theory</div>Perceptrons, backpropagation, activation functions, optimizers (Adam, SGD)</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">PyTorch Fundamentals</div>Tensors, autograd, nn.Module, training loops, GPU acceleration</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">CNNs & RNNs</div>Image classification, sequence modeling, LSTM for time series</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">Transformer Architecture</div>Attention mechanism, BERT/GPT conceptual understanding, fine-tuning</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent2)"></div><div class="topic-text"><div class="topic-title">Physics-Informed NNs</div>PINNs — using neural nets to solve differential equations (your unique edge)</div></div>
+          </div>
+          <div class="callout callout-tip" style="margin-top:1rem">
+            <span class="callout-icon">🌟</span>
+            <div class="callout-text"><strong>Physics-ML Bridge:</strong> PINNs (Physics-Informed Neural Networks) are cutting-edge and highly valuable. Your physics background makes this a unique differentiator most data scientists don't have.</div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 fast.ai Part 1 & 2</span>
+            <span class="resource-tag rt-free">🆓 Andrej Karpathy (YouTube)</span>
+            <span class="resource-tag rt-free">🆓 PyTorch tutorials (official)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-yellow" style="color:var(--accent4)">☁</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 3C · Advanced</div>
+            <div class="phase-name">Big Data & Cloud Platforms</div>
+          </div>
+          <div class="phase-time">3–4 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">Apache Spark (PySpark)</div>RDDs, DataFrames, Spark SQL, distributed ML with MLlib</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">Cloud Platforms</div>AWS S3/EC2/SageMaker, Google Cloud BigQuery, Azure — know one deeply</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">Data Warehousing</div>Snowflake, BigQuery, Redshift — columnar storage, partitioning, clustering</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent4)"></div><div class="topic-text"><div class="topic-title">dbt (data build tool)</div>Transforming data in the warehouse, version-controlled SQL models</div></div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 Google Cloud Skills Boost (free tier)</span>
+            <span class="resource-tag rt-free">🆓 AWS Free Tier</span>
+            <span class="resource-tag rt-free">🆓 dbt Fundamentals (free)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-green" style="color:var(--accent3)">⚙</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Module 3D · Advanced</div>
+            <div class="phase-name">MLOps & Production Deployment</div>
+          </div>
+          <div class="phase-time">2–3 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <div class="topic-grid">
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent3)"></div><div class="topic-text"><div class="topic-title">Model Deployment</div>FastAPI/Flask model serving, Docker containers, REST APIs for ML models</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent3)"></div><div class="topic-text"><div class="topic-title">Experiment Tracking</div>MLflow, Weights & Biases — logging params, metrics, artifacts</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent3)"></div><div class="topic-text"><div class="topic-title">Version Control for Data</div>Git + DVC (Data Version Control) for datasets and models</div></div>
+            <div class="topic-item"><div class="topic-dot" style="background:var(--accent3)"></div><div class="topic-text"><div class="topic-title">CI/CD for ML</div>GitHub Actions for automated testing and deployment of models</div></div>
+          </div>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">🆓 MLflow docs (free)</span>
+            <span class="resource-tag rt-free">🆓 Made With ML (free)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: SCIENCE BRIDGE -->
+<section id="science" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">04</div>
+      <div class="section-title-wrap">
+        <div class="section-label">Phase 4 · Months 7–10 (parallel track)</div>
+        <div class="section-title">Data Analytics × Science</div>
+        <div class="section-desc">Your competitive moat. Where your physics/chemistry background transforms you from a generic analyst to a uniquely valuable scientific data specialist.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn reveal">
+      <span class="callout-icon">🎯</span>
+      <div class="callout-text"><strong>Strategic Advice:</strong> Run this phase in parallel with Phase 3. Pick 1–2 specializations below that match your ambitions. Depth beats breadth here. A physicist who can analyze spectroscopy data or molecular simulations is worth 3× a generic analyst to the right employer.</div>
+    </div>
+
+    <div class="tracks-grid reveal">
+
+      <div class="track-card" style="border-color: rgba(91,141,238,0.3)">
+        <div class="track-icon">⚛️</div>
+        <div class="track-name c-blue">Computational Physics</div>
+        <ul class="track-items">
+          <li>Molecular dynamics data analysis</li>
+          <li>Numerical simulation output processing</li>
+          <li>SciPy for physics problems</li>
+          <li>Signal processing (FFT, filtering)</li>
+          <li>Phase space & chaos analysis</li>
+          <li>HDF5 / NetCDF4 scientific formats</li>
+          <li>Tools: SciPy, SymPy, FEniCS, LAMMPS</li>
+        </ul>
+      </div>
+
+      <div class="track-card" style="border-color: rgba(167,139,250,0.3)">
+        <div class="track-icon">🧪</div>
+        <div class="track-name c-purple">Computational Chemistry</div>
+        <ul class="track-items">
+          <li>Cheminformatics (RDKit)</li>
+          <li>SMILES/InChI parsing & ML</li>
+          <li>Molecular property prediction</li>
+          <li>Drug discovery datasets</li>
+          <li>Quantum chemistry data (QM9)</li>
+          <li>Graph Neural Networks for molecules</li>
+          <li>Tools: RDKit, DeepChem, OpenMM</li>
+        </ul>
+      </div>
+
+      <div class="track-card" style="border-color: rgba(52,211,153,0.3)">
+        <div class="track-icon">🔭</div>
+        <div class="track-name c-green">Scientific Research Analytics</div>
+        <ul class="track-items">
+          <li>Reproducible research (Snakemake)</li>
+          <li>Scientific paper data extraction</li>
+          <li>Meta-analysis & systematic review tools</li>
+          <li>LaTeX + Jupyter for publications</li>
+          <li>Uncertainty quantification</li>
+          <li>Open science frameworks</li>
+          <li>Tools: Snakemake, Quarto, Zenodo</li>
+        </ul>
+      </div>
+
+      <div class="track-card" style="border-color: rgba(245,158,11,0.3)">
+        <div class="track-icon">🤖</div>
+        <div class="track-name c-yellow">AI for Science</div>
+        <ul class="track-items">
+          <li>Physics-Informed Neural Networks (PINNs)</li>
+          <li>Scientific ML (SciML.ai)</li>
+          <li>AlphaFold-style protein prediction</li>
+          <li>Neural ODEs & surrogate models</li>
+          <li>Active learning for experiments</li>
+          <li>Foundation models for science</li>
+          <li>Tools: JAX, Flax, DeepXDE</li>
+        </ul>
+      </div>
+
+      <div class="track-card" style="border-color: rgba(248,113,113,0.3)">
+        <div class="track-icon">💼</div>
+        <div class="track-name c-red">Business Intelligence</div>
+        <ul class="track-items">
+          <li>KPI design & metrics frameworks</li>
+          <li>Funnel analysis, cohort analysis</li>
+          <li>Customer segmentation (RFM)</li>
+          <li>Revenue attribution modeling</li>
+          <li>Looker / Metabase / Superset</li>
+          <li>Financial data analysis</li>
+          <li>Tools: dbt, Looker, Google Analytics</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: TOOLS ECOSYSTEM -->
+<section id="tools">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">05</div>
+      <div class="section-title-wrap">
+        <div class="section-label">The Full Stack</div>
+        <div class="section-title">Tools & Technology Ecosystem</div>
+        <div class="section-desc">A professional data analyst's complete toolkit — prioritized by industry demand and return on investment.</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div style="margin-bottom:1rem; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3)">Programming & Scripting</div>
+      <div class="tools-showcase">
+        <div class="tool-card"><span class="tool-icon">🐍</span><span class="tool-name">Python</span><span class="tool-level c-accent3">★★★ Must</span></div>
+        <div class="tool-card"><span class="tool-icon">🗄</span><span class="tool-name">SQL</span><span class="tool-level c-accent3">★★★ Must</span></div>
+        <div class="tool-card"><span class="tool-icon">R</span><span class="tool-name">R Lang</span><span class="tool-level c-accent4">★★ Good</span></div>
+        <div class="tool-card"><span class="tool-icon">⚡</span><span class="tool-name">Julia</span><span class="tool-level c-text3">★ Sci opt</span></div>
+        <div class="tool-card"><span class="tool-icon">🔧</span><span class="tool-name">Bash/CLI</span><span class="tool-level c-accent4">★★ Good</span></div>
+      </div>
+
+      <div style="margin:1.5rem 0 1rem; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3)">Data Science Libraries</div>
+      <div class="tools-showcase">
+        <div class="tool-card"><span class="tool-icon">🔢</span><span class="tool-name">NumPy</span><span class="tool-level c-accent3">★★★ Must</span></div>
+        <div class="tool-card"><span class="tool-icon">🐼</span><span class="tool-name">Pandas</span><span class="tool-level c-accent3">★★★ Must</span></div>
+        <div class="tool-card"><span class="tool-icon">📊</span><span class="tool-name">Matplotlib</span><span class="tool-level c-accent3">★★★ Must</span></div>
+        <div class="tool-card"><span class="tool-icon">📉</span><span class="tool-name">Seaborn</span><span class="tool-level c-accent4">★★ Good</span></div>
+        <div class="tool-card"><span class="tool-icon">📈</span><span class="tool-name">Plotly</span><span class="tool-level c-accent4">★★ Good</span></div>
+        <div class="tool-card"><span class="tool-icon">🤖</span><span class="tool-name">Scikit-learn</span><span class="tool-level c-accent3">★★★ Must</span></div>
+        <div class="tool-card"><span class="tool-icon">🔥</span><span class="tool-name">PyTorch</span><span class="tool-level c-accent4">★★ Good</span></div>
+        <div class="tool-card"><span class="tool-icon">🧮</span><span class="tool-name">SciPy</span><span class="tool-level c-accent4">★★ Sci</span></div>
+      </div>
+
+      <div style="margin:1.5rem 0 1rem; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3)">BI & Visualization</div>
+      <div class="tools-showcase">
+        <div class="tool-card"><span class="tool-icon">📊</span><span class="tool-name">Tableau</span><span class="tool-level c-accent3">★★★ Must</span></div>
+        <div class="tool-card"><span class="tool-icon">⚡</span><span class="tool-name">Power BI</span><span class="tool-level c-accent3">★★★ Must</span></div>
+        <div class="tool-card"><span class="tool-icon">🚀</span><span class="tool-name">Streamlit</span><span class="tool-level c-accent4">★★ Good</span></div>
+        <div class="tool-card"><span class="tool-icon">📋</span><span class="tool-name">Looker</span><span class="tool-level c-accent4">★★ Corp</span></div>
+        <div class="tool-card"><span class="tool-icon">📌</span><span class="tool-name">Metabase</span><span class="tool-level c-text3">★ Know</span></div>
+      </div>
+
+      <div style="margin:1.5rem 0 1rem; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text3)">Infrastructure & DevOps</div>
+      <div class="tools-showcase">
+        <div class="tool-card"><span class="tool-icon">🔀</span><span class="tool-name">Git/GitHub</span><span class="tool-level c-accent3">★★★ Must</span></div>
+        <div class="tool-card"><span class="tool-icon">🐳</span><span class="tool-name">Docker</span><span class="tool-level c-accent4">★★ Good</span></div>
+        <div class="tool-card"><span class="tool-icon">☁</span><span class="tool-name">AWS/GCP</span><span class="tool-level c-accent4">★★ Good</span></div>
+        <div class="tool-card"><span class="tool-icon">⭐</span><span class="tool-name">Airflow</span><span class="tool-level c-text3">★ Know</span></div>
+        <div class="tool-card"><span class="tool-icon">🏗</span><span class="tool-name">dbt</span><span class="tool-level c-accent4">★★ Good</span></div>
+      </div>
+    </div>
+
+    <div class="callout callout-info reveal" style="margin-top:2rem">
+      <span class="callout-icon">💡</span>
+      <div class="callout-text"><strong>Priority rule:</strong> Master Python + SQL + one BI tool (Tableau OR Power BI) first. These alone get you 80% of entry-level jobs. Everything else compounds on top of this foundation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: PROJECTS -->
+<section id="projects" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">06</div>
+      <div class="section-title-wrap">
+        <div class="section-label">Portfolio Building</div>
+        <div class="section-title">10 Projects That Get You Hired</div>
+        <div class="section-desc">Projects are your proof of work. Each one below is strategically designed to demonstrate a specific skill cluster to employers or research supervisors.</div>
+      </div>
+    </div>
+
+    <div class="phase-grid reveal">
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-green" style="color:var(--accent3)">1</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Beginner · Phase 1</div>
+            <div class="phase-name">Exploratory Analysis of Climate Data</div>
+          </div>
+          <div class="phase-time">1–2 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Analyze 50+ years of global temperature, CO₂, or sea level data. Build visualizations of trends, anomalies, and correlations. Aligns with your scientific background.</p>
+          <div class="resource-row">
+            <span class="resource-tag rt-practice">📦 NASA GISS, NOAA datasets</span>
+            <span class="resource-tag rt-free">Skills: Python, Pandas, Matplotlib, Seaborn</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-blue" style="color:var(--accent)">2</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Beginner · Phase 2</div>
+            <div class="phase-name">SQL Business Intelligence Dashboard</div>
+          </div>
+          <div class="phase-time">1–2 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Use the public Northwind or AdventureWorks database. Write 15+ SQL queries to answer business questions. Build a Tableau dashboard on top.</p>
+          <div class="resource-row">
+            <span class="resource-tag rt-practice">📦 Northwind DB, Tableau Public</span>
+            <span class="resource-tag rt-free">Skills: SQL, Tableau, storytelling</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-purple" style="color:var(--accent2)">3</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Intermediate · Phase 2</div>
+            <div class="phase-name">A/B Test Analysis: Statistical Inference</div>
+          </div>
+          <div class="phase-time">1 week</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Analyze a real A/B test dataset (Udacity, Kaggle). Test for statistical significance, check for sample ratio mismatch, compute business impact. Write a proper analysis report.</p>
+          <div class="resource-row">
+            <span class="resource-tag rt-practice">📦 Kaggle A/B datasets</span>
+            <span class="resource-tag rt-free">Skills: Stats, Python, scipy.stats</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-yellow" style="color:var(--accent4)">4</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Intermediate · Phase 3</div>
+            <div class="phase-name">End-to-End ML: Predictive Analytics</div>
+          </div>
+          <div class="phase-time">2–3 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Choose: house price prediction, churn prediction, or energy consumption forecasting. Full pipeline: EDA → feature engineering → model training → evaluation → Streamlit deployment.</p>
+          <div class="resource-row">
+            <span class="resource-tag rt-practice">📦 Kaggle House Prices, IBM HR</span>
+            <span class="resource-tag rt-free">Skills: Scikit-learn, XGBoost, Streamlit, GitHub</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-red" style="color:var(--accent5)">5</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Intermediate · Phase 3</div>
+            <div class="phase-name">NLP Text Analytics: Scientific Papers</div>
+          </div>
+          <div class="phase-time">2 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Scrape/download ArXiv physics/chemistry papers. Topic modeling with LDA, keyword extraction, semantic similarity with sentence-transformers. Build a paper recommendation engine.</p>
+          <div class="resource-row">
+            <span class="resource-tag rt-practice">📦 ArXiv API, Semantic Scholar</span>
+            <span class="resource-tag rt-free">Skills: NLTK, spaCy, sentence-transformers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-blue" style="color:var(--accent)">6</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Advanced · Science Track</div>
+            <div class="phase-name">Molecular Property Prediction (Chemistry ML)</div>
+          </div>
+          <div class="phase-time">3 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Use RDKit + DeepChem on the QM9 dataset. Predict molecular properties (HOMO-LUMO gap, dipole moment) from SMILES strings using graph neural networks or fingerprints + random forest.</p>
+          <div class="resource-row">
+            <span class="resource-tag rt-practice">📦 QM9 dataset, MoleculeNet</span>
+            <span class="resource-tag rt-free">Skills: RDKit, DeepChem, PyTorch Geometric</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-purple" style="color:var(--accent2)">7</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Advanced · Physics Track</div>
+            <div class="phase-name">Physics-Informed Neural Network (PINN)</div>
+          </div>
+          <div class="phase-time">3–4 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Solve a PDE (heat equation, wave equation, or Burgers') using a PINN. Compare to traditional numerical methods. This is publishable-level work and extremely rare in portfolios.</p>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">📦 DeepXDE library, PINN papers</span>
+            <span class="resource-tag rt-free">Skills: PyTorch, numerical methods, physics</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-green" style="color:var(--accent3)">8</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Advanced · BI Track</div>
+            <div class="phase-name">Full BI Pipeline: Raw Data → Insights</div>
+          </div>
+          <div class="phase-time">2–3 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Full modern data stack: PostgreSQL (data warehouse) → dbt (transformations) → Power BI/Metabase (dashboard). Simulate a real analytics engineering workflow.</p>
+          <div class="resource-row">
+            <span class="resource-tag rt-free">📦 Any public dataset, dbt docs</span>
+            <span class="resource-tag rt-free">Skills: SQL, dbt, BI tool, data modeling</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon bg-yellow" style="color:var(--accent4)">9</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Advanced · Capstone</div>
+            <div class="phase-name">Time Series Forecasting: Scientific Data</div>
+          </div>
+          <div class="phase-time">2–3 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Forecast solar irradiance, seismic activity, or chemical reaction rates. Compare ARIMA, Prophet, LSTM, and Temporal Fusion Transformer. Full benchmark write-up.</p>
+          <div class="resource-row">
+            <span class="resource-tag rt-practice">📦 NASA, USGS, ChemRxiv datasets</span>
+            <span class="resource-tag rt-free">Skills: Time series, PyTorch Forecasting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <div class="phase-icon" style="background:linear-gradient(135deg,rgba(91,141,238,0.2),rgba(167,139,250,0.2)); color:var(--accent2)">★</div>
+          <div class="phase-meta">
+            <div class="phase-tag">Capstone · Month 10–12</div>
+            <div class="phase-name">Personal Research × Data Science Thesis Project</div>
+          </div>
+          <div class="phase-time">4–6 weeks</div>
+          <div class="phase-toggle">▼</div>
+        </div>
+        <div class="phase-body">
+          <p style="font-size:12px; color:var(--text2); margin-bottom:1rem">Your signature project. Combine your physics/chemistry knowledge with data science to solve a real open problem. This should be something you could present at a conference or submit to arXiv.</p>
+          <div class="callout callout-tip" style="margin:0.5rem 0">
+            <span class="callout-icon">🌟</span>
+            <div class="callout-text"><strong>Ideas:</strong> ML for spectroscopy analysis, energy level prediction in quantum systems, automated reaction yield prediction, climate model emulation with ML surrogates.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: CAREER -->
+<section id="career">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">07</div>
+      <div class="section-title-wrap">
+        <div class="section-label">Industry Intelligence</div>
+        <div class="section-title">Career Paths & Salary Reality</div>
+        <div class="section-desc">Realistic, researched career paths for someone with your scientific + data analytics background.</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <table class="salary-table">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Level</th>
+            <th>Key Skills Required</th>
+            <th>Salary Range (USD)</th>
+            <th>Demand</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--text)">Junior Data Analyst</td>
+            <td><span class="level-badge l-junior">Junior</span></td>
+            <td>SQL, Excel/Sheets, Tableau, basic Python</td>
+            <td>$50k–$75k</td>
+            <td class="c-accent3">Very High</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Data Analyst</td>
+            <td><span class="level-badge l-mid">Mid</span></td>
+            <td>Python, SQL, BI tools, statistics, A/B testing</td>
+            <td>$75k–$110k</td>
+            <td class="c-accent3">Very High</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Senior Data Analyst</td>
+            <td><span class="level-badge l-senior">Senior</span></td>
+            <td>All above + ML basics, stakeholder management</td>
+            <td>$110k–$145k</td>
+            <td class="c-accent4">High</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Data Scientist</td>
+            <td><span class="level-badge l-mid">Mid</span></td>
+            <td>Python, ML/DL, stats, experimentation design</td>
+            <td>$100k–$150k</td>
+            <td class="c-accent3">High</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Analytics Engineer</td>
+            <td><span class="level-badge l-mid">Mid</span></td>
+            <td>SQL, dbt, data modeling, Python, cloud</td>
+            <td>$95k–$140k</td>
+            <td class="c-accent3">Very High</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Research Data Scientist</td>
+            <td><span class="level-badge l-senior">Senior</span></td>
+            <td>Domain science + ML, academic writing, Python</td>
+            <td>$90k–$160k</td>
+            <td class="c-accent4">Niche/High</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">ML Engineer</td>
+            <td><span class="level-badge l-senior">Senior</span></td>
+            <td>Python, ML, MLOps, Docker, cloud, APIs</td>
+            <td>$130k–$190k</td>
+            <td class="c-accent4">High</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Scientific Data Analyst (R&D)</td>
+            <td><span class="level-badge l-lead">Specialist</span></td>
+            <td>Domain science + data engineering + ML</td>
+            <td>$80k–$140k</td>
+            <td class="c-accent4">High</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-warn reveal" style="margin-top:2rem">
+      <span class="callout-icon">🌍</span>
+      <div class="callout-text"><strong>Tunisia / North Africa note:</strong> Local salaries are significantly lower (roughly $800–$3,000/mo for analysts), but <strong>remote roles for EU/US companies</strong> are increasingly accessible and pay 3–10× more. Target remote-first companies, EU research labs (CERN, ESA), and US startups. Your physics degree opens academic research funding doors others don't have.</div>
+    </div>
+
+    <div style="margin-top:2rem" class="reveal">
+      <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text3); margin-bottom:1rem">Core skill demand in industry (perceived)</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>SQL</span><span>95%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%; background:linear-gradient(90deg,var(--accent3),var(--accent))"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Python</span><span>90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%; background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Data Visualization / BI Tools</span><span>85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%; background:linear-gradient(90deg,var(--accent2),var(--accent5))"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Statistics & A/B Testing</span><span>75%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%; background:linear-gradient(90deg,var(--accent4),var(--accent3))"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Machine Learning</span><span>60%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%; background:linear-gradient(90deg,var(--accent),var(--accent4))"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Cloud Platforms</span><span>55%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:55%; background:linear-gradient(90deg,var(--accent4),var(--accent2))"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Deep Learning</span><span>35%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:35%; background:linear-gradient(90deg,var(--accent2),var(--accent5))"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: TRACKS -->
+<section id="tracks" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">08</div>
+      <div class="section-title-wrap">
+        <div class="section-label">Future Directions</div>
+        <div class="section-title">5 Advanced Specialization Tracks</div>
+        <div class="section-desc">After completing Phases 1–3, choose a specialization that matches your ambitions. Each leads to a distinct, high-value career path.</div>
+      </div>
+    </div>
+
+    <div class="tracks-grid reveal">
+      <div class="track-card" style="border-top:3px solid var(--accent)">
+        <div class="track-icon">🔬</div>
+        <div class="track-name">Research Scientist</div>
+        <ul class="track-items">
+          <li>PhD or research lab path</li>
+          <li>Focus: PINNs, scientific ML</li>
+          <li>Target: CERN, NASA, ESA, CEA</li>
+          <li>Publish on arXiv</li>
+          <li>Contribute to SciML repos</li>
+        </ul>
+      </div>
+      <div class="track-card" style="border-top:3px solid var(--accent2)">
+        <div class="track-icon">🤖</div>
+        <div class="track-name">AI/ML Engineer</div>
+        <ul class="track-items">
+          <li>Build production ML systems</li>
+          <li>Focus: MLOps, LLMs, deployment</li>
+          <li>Target: Tech companies, AI startups</li>
+          <li>Certifications: AWS ML Specialty</li>
+          <li>Contribute to open-source ML</li>
+        </ul>
+      </div>
+      <div class="track-card" style="border-top:3px solid var(--accent3)">
+        <div class="track-icon">📊</div>
+        <div class="track-name">Analytics Engineer</div>
+        <ul class="track-items">
+          <li>Modern data stack specialist</li>
+          <li>Focus: dbt, Snowflake, SQL</li>
+          <li>Target: VC-backed startups, scale-ups</li>
+          <li>dbt Certified Developer</li>
+          <li>High demand, remote-friendly</li>
+        </ul>
+      </div>
+      <div class="track-card" style="border-top:3px solid var(--accent4)">
+        <div class="track-icon">🧪</div>
+        <div class="track-name">Computational Chemist / Cheminformaticist</div>
+        <ul class="track-items">
+          <li>Drug discovery, materials science</li>
+          <li>Focus: RDKit, DeepChem, GROMACS</li>
+          <li>Target: Pharma, biotech, universities</li>
+          <li>Rare skill = high value</li>
+          <li>Combine with quantum computing</li>
+        </ul>
+      </div>
+      <div class="track-card" style="border-top:3px solid var(--accent5)">
+        <div class="track-icon">💡</div>
+        <div class="track-name">Independent Consultant / Freelancer</div>
+        <ul class="track-items">
+          <li>Serve multiple clients</li>
+          <li>Focus: portfolio + niche expertise</li>
+          <li>Platforms: Toptal, Upwork, direct</li>
+          <li>Scientific + analytics = rare combo</li>
+          <li>Build audience on LinkedIn/GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">09</div>
+      <div class="section-title-wrap">
+        <div class="section-label">Week by Week</div>
+        <div class="section-title">12-Month Execution Timeline</div>
+        <div class="section-desc">A realistic, structured timeline assuming 10–15 hours/week alongside your studies.</div>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent)"></div>
+        <div class="tl-month">Month 1–2</div>
+        <div class="tl-title">Foundation Sprint</div>
+        <div class="tl-desc">Python basics → NumPy → Pandas → SQL fundamentals. Finish 30 Kaggle exercises. Set up GitHub. First notebook on public data published. Stats review (Khan Academy).</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent)"></div>
+        <div class="tl-month">Month 3</div>
+        <div class="tl-title">SQL Mastery + First Real Project</div>
+        <div class="tl-desc">Advanced SQL (window functions, CTEs). Complete Project #1 (Climate EDA) and Project #2 (SQL Dashboard). First Tableau Public profile created.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent2)"></div>
+        <div class="tl-month">Month 4–5</div>
+        <div class="tl-title">Core Analytics Depth</div>
+        <div class="tl-desc">EDA mastery, statistical inference, A/B testing. Complete Project #3 (A/B Test Analysis). Start Tableau / Power BI certification prep. First Streamlit app deployed.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent2)"></div>
+        <div class="tl-month">Month 5–6</div>
+        <div class="tl-title">Machine Learning Foundations</div>
+        <div class="tl-desc">Scikit-learn pipeline, supervised/unsupervised methods. First Kaggle competition entry. Complete Project #4 (end-to-end ML). Andrew Ng ML course.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent3)"></div>
+        <div class="tl-month">Month 7</div>
+        <div class="tl-title">Choose Your Science Track + Deep Learning Intro</div>
+        <div class="tl-desc">Start one science specialization (chemistry/physics ML). PyTorch fundamentals. NLP project (#5). First reading of domain research papers in your chosen track.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent3)"></div>
+        <div class="tl-month">Month 8–9</div>
+        <div class="tl-title">Advanced Projects + Cloud + MLOps</div>
+        <div class="tl-desc">Complete science-track projects (#6 or #7). Docker + FastAPI model serving. BigQuery or AWS intro. MLflow experiment tracking. GitHub portfolio polished.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent4)"></div>
+        <div class="tl-month">Month 10</div>
+        <div class="tl-title">Portfolio Completion + Job Prep</div>
+        <div class="tl-desc">8–10 projects on GitHub. LinkedIn optimization. Start applying / reaching out to research labs. Prepare technical interview questions (SQL, stats, Python, ML concepts).</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent4)"></div>
+        <div class="tl-month">Month 11–12</div>
+        <div class="tl-title">Capstone + Career Execution</div>
+        <div class="tl-desc">Complete signature capstone project. Consider posting on arXiv or research blogs. Active job/internship applications. Community engagement: Kaggle, GitHub, LinkedIn writing.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-info reveal" style="margin-top:2rem">
+      <span class="callout-icon">⏱</span>
+      <div class="callout-text"><strong>Time investment reality:</strong> 10–15 hrs/week is the minimum for meaningful progress alongside studies. 20 hrs/week halves the timeline. The 80/20: Python + SQL + one project gets you to "hirable" in 4–5 months. Everything else makes you excellent, not just employed.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: RESOURCES -->
+<section id="resources" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">10</div>
+      <div class="section-title-wrap">
+        <div class="section-label">Curated & Vetted</div>
+        <div class="section-title">Best Free Learning Resources</div>
+        <div class="section-desc">Every resource below has been field-tested. Zero fluff. Prioritized by quality-to-time-cost ratio.</div>
+      </div>
+    </div>
+
+    <div class="tracks-grid reveal">
+      <div class="track-card">
+        <div class="track-icon">🎓</div>
+        <div class="track-name c-accent3">Free Courses (Tier 1)</div>
+        <ul class="track-items">
+          <li>CS50P — Python (Harvard, edX)</li>
+          <li>Kaggle all mini-courses (Python, SQL, ML, EDA)</li>
+          <li>fast.ai Part 1 + 2</li>
+          <li>Google Data Analytics (Coursera, audit free)</li>
+          <li>StatQuest with Josh Starmer (YouTube)</li>
+          <li>3Blue1Brown (math intuition)</li>
+          <li>Andrej Karpathy (neural nets)</li>
+        </ul>
+      </div>
+      <div class="track-card">
+        <div class="track-icon">📘</div>
+        <div class="track-name c-accent2">Essential Books</div>
+        <ul class="track-items">
+          <li>Python for Data Analysis — McKinney</li>
+          <li>Hands-On ML — Aurélien Géron</li>
+          <li>Storytelling with Data — Knaflic</li>
+          <li>Think Stats (free PDF) — Downey</li>
+          <li>The Art of Statistics — Spiegelhalter</li>
+          <li>Pattern Recognition & ML — Bishop</li>
+          <li>Deep Learning — Goodfellow (free)</li>
+        </ul>
+      </div>
+      <div class="track-card">
+        <div class="track-icon">💻</div>
+        <div class="track-name c-accent">Practice Platforms</div>
+        <ul class="track-items">
+          <li>Kaggle — competitions + datasets</li>
+          <li>StrataScratch — SQL + Python interviews</li>
+          <li>LeetCode — Python problem solving</li>
+          <li>Mode Analytics SQL tutorial</li>
+          <li>DataLemur — SQL/stats interview prep</li>
+          <li>HackerRank — Python challenges</li>
+        </ul>
+      </div>
+      <div class="track-card">
+        <div class="track-icon">🌐</div>
+        <div class="track-name c-accent4">Science + Data Resources</div>
+        <ul class="track-items">
+          <li>SciML.ai — Scientific ML community</li>
+          <li>DeepXDE — PINNs library + tutorials</li>
+          <li>DeepChem — molecular ML</li>
+          <li>Papers With Code (arxiv + code)</li>
+          <li>Distill.pub — ML visual explanations</li>
+          <li>ChemRxiv / arXiv (datasets + papers)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-tip reveal" style="margin-top:2rem">
+      <span class="callout-icon">🏗</span>
+      <div class="callout-text"><strong>Portfolio hosting:</strong> GitHub (code), Kaggle (notebooks), Tableau Public (dashboards), Streamlit Cloud (live apps), LinkedIn (visibility), personal website (optional but professional). Your GitHub profile IS your CV at the technical interview stage.</div>
+    </div>
+
+    <div class="divider reveal"></div>
+
+    <div style="text-align:center; padding: 2rem 0;" class="reveal">
+      <div style="font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:700; color:var(--text); margin-bottom:0.5rem">One Final Note</div>
+      <p style="font-size:13px; color:var(--text2); max-width:600px; margin:0 auto; font-family:'Newsreader',serif; font-style:italic; line-height:1.8">
+        "The rarest professional in data is one who can think like a scientist and communicate like a strategist. Your physics background is not a detour — it's your moat. Don't abandon it. Weaponize it."
+      </p>
+      <div style="margin-top:1rem; font-size:10px; color:var(--text3); letter-spacing:0.1em">— Designed for FST Tunis · Physics × Chemistry × Data Science</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Data Analytics Mastery Roadmap · Built for a scientific mind aiming at industry excellence</p>
+    <p style="margin-top:0.5rem">Phases 1–3 cover employable fundamentals · Phases 4–6 cover specialization and excellence</p>
+    <p style="margin-top:0.75rem; color:var(--text3)">Expand any section ↑ · All tools and resources are free or freemium unless marked 💳</p>
+  </div>
+</footer>
+
+<script>
+  function togglePhase(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-item');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navItems.forEach(n => {
+      n.classList.toggle('active', n.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
